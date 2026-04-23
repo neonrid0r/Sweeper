@@ -22,6 +22,15 @@ async def on_ready():
     print(bot.user.name)
     print(bot.user.id)
 
+@bot.event
+async def on_message(message):
+    if message.author == bot.user:
+        return
+    elif message.author.id == 1469827197266034981:
+        await message.add_reaction("wilted_rose")
+
+
+
 @bot.command()
 async def roll(ctx, sanity, *, text: str):
     count, _, text = text.partition('c')
